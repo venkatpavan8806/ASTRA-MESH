@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASTRA MESH – Voice AI Assistant</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #0c1d21, #1e3941);
+      color: white;
+      overflow: hidden;
+    }
+
+    .chat-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(10px);
+    }
+
+    .chat-header {
+      padding: 20px 30px;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .logo-icon {
+      width: 45px;
+      height: 45px;
+      background: #2c6e49;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-content {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 16px 18px;
+      border-radius: 18px;
+      line-height: 1.6;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #2c6e49;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .input-area {
+      padding: 20px;
+      display: flex;
+      gap: 12px;
+      background: rgba(0,0,0,0.4);
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+    }
+
+    .send-btn, .mic-btn {
+      width: 50px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #2c6e49;
+      color: white;
+      font-size: 18px;
+    }
+
+    .send-btn:hover, .mic-btn:hover {
+      background: #3b8b5e;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+  <div class="chat-header">
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fas fa-seedling"></i>
+      </div>
+      <h2>ASTRA MESH</h2>
+    </div>
+    <span id="status-text">Ready</span>
+  </div>
+
+  <div class="chat-content" id="chatBox"></div>
+
+  <div class="input-area">
+    <input
+      type="text"
+      id="textInput"
+      placeholder="Type your question here..."
+    />
+
+    <button class="send-btn" id="sendBtn">
+      <i class="fas fa-paper-plane"></i>
+    </button>
+
+    <button class="mic-btn" id="micBtn">
+      <i class="fas fa-microphone"></i>
+    </button>
+  </div>
+
+</div>
+
+<script>
+const chatBox = document.getElementById("chatBox");
+const textInput = document.getElementById("textInput");
+const sendBtn = document.getElementById("sendBtn");
+const micBtn = document.getElementById("micBtn");
+const statusText = document.getElementById("status-text");
+
+let mediaRecorder;
+let audioChunks = [];
+let isRecording = false;
+let currentAudio = null;
+
+// ---------- CHAT HELPERS ----------
+function addMessage(text, sender) {
+  const div = document.createElement("div");
+  div.className = "message " + sender;
+  div.textContent = text;
+  chatBox.appendChild(div);
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function playAudio(url) {
+  if (!url) return;
+  try {
+    if (currentAudio) {
+      currentAudio.pause();
+    }
+    currentAudio = new Audio(url);
+    currentAudio.play().catch(e => console.error("Audio playback error:", e));
+  } catch (e) {
+    console.error("Failed to play audio:", e);
+  }
+}
+
+// ---------- RAG TEXT CALL ----------
+async function sendToRAG(text) {
+  addMessage(text, "user");
+  textInput.value = "";
+  statusText.textContent = "Thinking...";
+
+  try {
+    const res = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text })
+    });
+
+    const data = await res.json();
+    addMessage(data.reply, "bot");
+
+    if (data.audio_url) {
+      playAudio(data.audio_url);
+    }
+  } catch (e) {
+    addMessage("Backend not reachable.", "bot");
+  }
+
+  statusText.textContent = "Ready";
+}
+
+// ---------- TEXT INPUT ----------
+sendBtn.onclick = () => {
+  if (textInput.value.trim()) {
+    sendToRAG(textInput.value.trim());
+  }
+};
+
+textInput.addEventListener("keypress", e => {
+  if (e.key === "Enter" && textInput.value.trim()) {
+    sendToRAG(textInput.value.trim());
+  }
+});
+
+// ---------- VOICE RECORDING & UPLOAD ----------
+async function startRecording() {
+  audioChunks = [];
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mediaRecorder = new MediaRecorder(stream);
+    
+    mediaRecorder.ondataavailable = e => {
+      if (e.data.size > 0) {
+        audioChunks.push(e.data);
+      }
+    };
+
+    mediaRecorder.onstop = async () => {
+      // Stop all tracks on the stream to release microphone
+      stream.getTracks().forEach(track => track.stop());
+
+      const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+      const formData = new FormData();
+      formData.append("file", audioBlob, "recording.webm");
+
+      statusText.textContent = "Transcribing...";
+
+      try {
+        const res = await fetch("/voice-chat", {
+          method: "POST",
+          body: formData
+        });
+        
+        const data = await res.json();
+        
+        if (data.transcribed_text) {
+          addMessage(data.transcribed_text, "user");
+          addMessage(data.reply, "bot");
+          if (data.audio_url) {
+            playAudio(data.audio_url);
+          }
+        } else {
+          addMessage(data.reply || "Could not recognize audio.", "bot");
+        }
+      } catch (err) {
+        addMessage("Failed to process voice request.", "bot");
+      }
+      
+      statusText.textContent = "Ready";
+    };
+
+    mediaRecorder.start();
+    isRecording = true;
+    micBtn.innerHTML = '<i class="fas fa-stop"></i>';
+    micBtn.style.background = "#d90429"; // Red background when recording
+    statusText.textContent = "Listening...";
+  } catch (err) {
+    console.error("Microphone access denied or error:", err);
+    addMessage("Microphone access denied or unavailable.", "bot");
+    statusText.textContent = "Error";
+  }
+}
+
+function stopRecording() {
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    mediaRecorder.stop();
+  }
+  isRecording = false;
+  micBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+  micBtn.style.background = ""; // Reset background to stylesheet default
+}
+
+micBtn.onclick = () => {
+  if (!isRecording) {
+    startRecording();
+  } else {
+    stopRecording();
+  }
+};
+</script>
+
+</body>
+</html>

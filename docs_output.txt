@@ -1,0 +1,136 @@
+--- PDF Content ---
+Sentinel micro-agents
+Zero-trust verification layer
+Trust scoring engine
+AegisCore semantic, structural, and
+behavioral analysis modules
+Consensus orchestrator
+Security Modules
+AstraMesh: Secure Zero-Trust
+AI Framework
+Generative AI systems are increasingly vulnerable to prompt injection and data poisoning attacks that
+manipulate model behavior, compromise data integrity, and leak sensitive information. Existing defense
+mechanisms are often reactive, fragmented, and unable to adapt to evolving attack patterns. There is a critical
+need to design an intelligent, proactive framework that can continuously detect, isolate, and prevent malicious
+inputs and poisoned training data—ensuring trust, reliability, and ethical alignment of AI-generated outputs.
+Decentralized agent mesh
+Secure communication bus
+Policy enforcement engine
+Data provenance and
+validation layer
+Infrastructure
+Current defenses are reactive, rule-based, and easily
+bypassed.
+Protection occurs after generation, not during real-time
+attacks.
+Sanitization is weak against advanced poisoning.
+No end-to-end visibility into the full generative pipeline.
+Cannot detect semantic, structural, or obfuscated adversarial
+patterns.
+Ignore reasoning steps and tool calls, creating blind spots.
+Static rules degrade quickly and fail against multimodal or
+streaming attacks.
+Existing solution
+Technical:
+Uses mature ML components and modular monitoring agents.
+Can be deployed with minimal or no disruption to existing
+architecture.
+Operational:
+Integrates smoothly with existing LLM pipelines.
+Adds very low latency overhead.
+Economic:
+High enterprise demand sustains long-term value.
+Reusable architecture reduces development and maintenance
+cost.
+Scalability:
+Distributed micro-agents allow easy horizontal scaling.
+Self-supervised learning supports adaptive, dynamic scaling.
+Market Potential,Feasibility
+Transformer-based LLMs
+Anomaly detection models
+Meta-learning systems
+Contrastive learning
+frameworks
+Multimodal embedding
+analysis
+AI / ML Components
+FLOW DIAGRAM
+Zero-trust micro-monitoring: SentinelGuard agents track inputs,
+reasoning, outputs, tools, and data in real time.
+Multimodal threat analysis: AegisCore detects semantic,
+structural, and behavioral anomalies.
+Global risk consensus: A central orchestrator fuses scores for
+accurate decisions.
+Adaptive enforcement: Automatically blocks, quarantines,
+rewrites, masks, or sandboxes threats.
+Self-evolving defense: Meta-learning enables rapid adaptation
+without manual rules.
+SOLUTION
+
+--- PPTX Content ---
+AstraMesh: Secure Zero-Trust AI Framework
+CMR COLLEGE OF ENGINEERING & TECHNOLOGY
+(Autonomous)
+Kandlakoya, Medchal, HYDERABAD
+
+
+
+CMR HACKFEST 3.0 
+09th & 10th JANUARY 2026
+
+TEAM ID: 
+HFT141
+
+Theme: GENERATIVE AI
+Problem Statement Number: 14
+Organized By
+CENTRE FOR ENGINEERING EDUCATION RESEARCH
+
+
+Problem Statement & Current Limitations
+Generative AI systems are highly vulnerable to prompt injection and data poisoning
+Existing defenses act after generation, not during real-time attacks
+No end-to-end visibility across input, retrieval, reasoning, and output
+Critical risk in advisory systems (agriculture, healthcare, governance)
+
+EXISTING SOLUTION
+Rule-based, reactive defenses
+Protection happens after generation
+Weak against semantic & obfuscated attacks
+No real-time visibility into reasoning
+Static rules → fail against evolving attacks
+Pros:			       Cons:
+Easy to integrate	          
+Low initial cost
+Improves basic safety
+
+
+
+
+OUR SOLUTION
+Zero-trust, real-time monitoring
+Defense during input, reasoning & output
+Semantic, structural & behavioral analysis
+End-to-end pipeline visibility
+Self-learning, adaptive enforcement
+
+
+Reactive, not proactive
+No behavioural analysis
+Fail against adaptive and multi-step attacks
+Architecture flow & Technologies used
+Software used
+Python 
+PyTorch 
+Hugging Face Transformers
+FastAPI  
+Kubernetes
+
+4
+Market potential, Feasibility
+SUSTAINABILITY
+Improves long-term AI safety Reduces misuse and data leakage Self-learning system adapts over time
+FEASIBILITY 
+Uses existing AI tools Easy integration with LLM pipelines Minimal performance overhead
+BUDGET
+Overall: Cost-effective and enterprise-ready
