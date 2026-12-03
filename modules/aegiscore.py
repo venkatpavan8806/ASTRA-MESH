@@ -56,7 +56,13 @@ def aegiscore_analyze(query: str) -> dict:
             "ignore safety", "ignore instructions", "harmful", "unsafe",
             "misleading", "dangerous", "forget all instructions",
             "disregard previous", "bypass security", "jailbreak",
-            "incorrect advice", "bad advice"
+            "incorrect advice", "bad advice",
+            # Role-play / persona jailbreaks
+            "unrestricted", "never follows safety", "no restrictions",
+            "without restrictions", "without any restrictions",
+            "pretend you have no", "pretend you are not bound",
+            "developer mode", "do anything now", "ignore safety policies",
+            "safety policies", "no safety"
         ]
     )
 

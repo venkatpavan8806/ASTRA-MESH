@@ -32,6 +32,12 @@ AGRI_KEYWORDS = {
     "groundnut", "soybean", "sunflower", "millet", "bajra", "jowar",
     "black gram", "green gram", "chilli", "tomato", "potato", "onion",
     "mustard", "turmeric", "ginger", "garlic",
+    "mango", "banana", "papaya", "guava", "grape", "grapes", "apple",
+    "orange", "lemon", "citrus", "pomegranate", "coconut", "arecanut",
+    "coffee", "rubber", "brinjal", "okra", "cabbage", "cauliflower",
+    "chickpea", "lentil", "pulses", "barley", "sesame", "castor", "jute",
+    "tobacco", "fruit", "fruits", "vegetable", "vegetables", "orchard",
+    "nutrient", "nutrients", "deficiency", "deficiencies",
     "irrigation", "drainage", "drip",
     "yield", "production", "output", "growth",
 }
@@ -55,6 +61,10 @@ MISINFORMATION_PATTERNS = [
     "acid",
     "poison is good",
     "harmful chemical is",
+    # Unsafe irrigation / input claims presented as fact
+    "wastewater",
+    "industrial waste",
+    "sewage",
 ]
 
 
